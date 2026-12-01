@@ -196,8 +196,8 @@ export default function App() {
         try { const beacon = new Image(); beacon.src = sheetUrl; } catch {}
       } catch {}
       const value: LeadValue = { fullName: fullName.trim(), mobile: mobile.trim(), businessName: businessName.trim(), interest, interestKind, budget, message: message.trim(), status: 'submitted', source: 'Alka Elites' };
-      if (partialId) await api('records.replace', { collection: 'leads', id: partialId, value });
-      else { const created = await api('records.create', { collection: 'leads', value, idempotency_key: `lead-${mobile.trim()}-${fullName.trim().replace(/\s+/g, '-')}` }); if (created?.id) setPartialId(created.id); }
+      try { const old = JSON.parse(localStorage.getItem('alka_leads') || '[]'); const id = partialId || `lead-${Date.now()}`; const next = partialId ? old.map((x: any) => x.id === partialId ? { id, value } : x) : [...old, { id, value }]; localStorage.setItem('alka_leads', JSON.stringify(next)); } catch {}
+      
       await reloadRecords(); setSuccess(true); setToast('Lead saved! Ab WhatsApp par audit bhejein.'); window.setTimeout(() => setToast(''), 3000);
       document.getElementById('lead-form')?.scrollIntoView({ behavior: 'smooth' });
     } catch (e) { setSubmitError(e instanceof Error ? e.message : 'Kuch gadbad hui. Dobara try karein.'); } finally { setBusy(false); }
