@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import mentorUrl from 'container:///mnt/data/src/assets/70828c4ae13f19c2-image_20261202_011111.webp';
+import mentorUrl from './assets/mentor.webp';
 import { Phone, MessageCircle, CheckCircle2, ShieldCheck, ArrowRight, Star, Sparkles, Search, Download, RefreshCw, Eye, Copy, ChevronDown, Clock3, Zap, Target, TrendingUp, Megaphone, Mic, MessageSquareText, Bot, Workflow, PenTool, Palette, Users, Lock, BarChart3, Code2, GraduationCap, Briefcase, Crown, CalendarCheck, CreditCard, FileText, LayoutGrid, BookOpen, Presentation, Languages, FileCheck, Building2, Rocket, HeartHandshake } from 'lucide-react';
 
 type LeadValue = { fullName: string; mobile: string; businessName: string; interest: string; interestKind: string; budget: string; message: string; status: string; source: string; };
