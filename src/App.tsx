@@ -136,8 +136,7 @@ export default function App() {
   }, [nameValid, mobileValid, businessName, interest, budget]);
 
   const reloadRecords = async () => {
-    const data = await api('records.list', { collection: 'leads' });
-    setLeads(Array.isArray(data?.records) ? data.records : []);
+  const old = JSON.parse(localStorage.getItem('alka_leads') || '[]'); setLeads(old);
   };
   useEffect(() => { reloadRecords().catch(() => setLeadsError('Leads abhi load nahi ho rahe. Page refresh karke dobara try karein.')); }, []);
 
