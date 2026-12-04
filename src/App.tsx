@@ -136,8 +136,14 @@ export default function App() {
   }, [nameValid, mobileValid, businessName, interest, budget]);
 
   const reloadRecords = async () => {
-  const old = JSON.parse(localStorage.getItem('alka_leads') || '[]'); setLeads(old);
-  };
+  try {
+    const res = await fetch("https://script.google.com/macros/s/AKfycbweFcvd9OVtNlO559pFK47XzM61UjT0VFMvYB2wUv4H4H02qEqS9b8LgYzgrpgvNgI0zg/exec?action=list");
+    const data = await res.json();
+    setLeads(data.reverse());
+  } catch(e) {
+    const old = JSON.parse(localStorage.getItem('alka_leads') || '[]'); setLeads(old);
+  }
+};
   useEffect(() => { reloadRecords().catch(() => setLeadsError('Leads abhi load nahi ho rahe. Page refresh karke dobara try karein.')); }, []);
 
   useEffect(() => {
