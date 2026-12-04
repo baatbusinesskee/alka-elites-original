@@ -139,7 +139,7 @@ export default function App() {
   try {
     const res = await fetch("https://script.google.com/macros/s/AKfycbweFcvd9OVtNlO559pFK47XzM61UjT0VFMvYB2wUv4H4H02qEqS9b8LgYzgrpgvNgI0zg/exec?action=list");
     const data = await res.json();
-    setLeads(data.reverse());
+    const fixed = (Array.isArray(data) ? data : []).filter(x => x && (x.fullName || x.name)).map((x, idx) => ({ id: String(idx + 1), value: { fullName: x.fullName || x.name || "", mobile: x.phone || x.mobile || "", service: x.service || x.interest || "", business: x.business || "", budget: x.budget || "", message: x.message || "" }, created_at: x.date || "", updated_at: x.date || "" })); setLeads(fixed.reverse());
   } catch(e) {
     const old = JSON.parse(localStorage.getItem('alka_leads') || '[]'); setLeads(old);
   }
